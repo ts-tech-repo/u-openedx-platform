@@ -1,6 +1,8 @@
 from django.urls import include, path
 from . import views
 
+from .authenticated_endpoints import views as authenticated_endpoints_views
+
 
 urlpatterns = [
     path(
@@ -21,4 +23,7 @@ urlpatterns = [
         name="custom-course-enroll-user",
     ),
     path('', include('custom_common.urls')),
+
+    path("c-auth/secure_ping", authenticated_endpoints_views.secure_ping, name="secure_ping"),
+    path("c-auth/me", authenticated_endpoints_views.authenticated_user, name="authenticated_user")
 ]
